@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BloodCare | Blood Bank Management</title>
+  <meta name="description" content="Blood bank inventory and donor coordination system.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b3202f' d='M12 2.7c3.4 4 6 7.3 6 10.8a6 6 0 0 1-12 0c0-3.5 2.6-6.8 6-10.8z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><p style="padding:24px">BloodCare needs JavaScript to run.</p></noscript>
+
+  <!-- Sign in -->
+  <div id="login" class="login hidden">
+    <section class="login-brand" aria-hidden="true">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.7c3.4 4 6 7.3 6 10.8a6 6 0 0 1-12 0c0-3.5 2.6-6.8 6-10.8z"/></svg><span>BloodCare</span></div>
+      <div class="login-copy">
+        <h1>Every unit tracked, from donor to bedside.</h1>
+        <p>Manage donors, stock and hospital requests in one place, with expiry and compatibility handled for you.</p>
+      </div>
+      <ul class="group-row">
+        <li>O<sup>-</sup></li><li>O<sup>+</sup></li><li>A<sup>-</sup></li><li>A<sup>+</sup></li>
+        <li>B<sup>-</sup></li><li>B<sup>+</sup></li><li>AB<sup>-</sup></li><li>AB<sup>+</sup></li>
+      </ul>
+    </section>
+    <section class="login-panel">
+      <form id="loginForm" class="login-form" novalidate>
+        <h2>Sign in</h2>
+        <p class="muted">Use your administrator account to continue.</p>
+        <label>Username<input name="username" autocomplete="username" required autofocus></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+        <button class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+        <p class="hint">Demo account: <b>admin</b> / <b>BloodBank@123</b></p>
+      </form>
+    </section>
+  </div>
+
+  <!-- Application -->
+  <div id="app" class="app hidden">
+    <div id="scrim" class="scrim"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2.7c3.4 4 6 7.3 6 10.8a6 6 0 0 1-12 0c0-3.5 2.6-6.8 6-10.8z"/></svg><span>BloodCare</span></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div class="who"><span class="avatar" id="avatar">A</span><div><b id="whoName">Administrator</b><small>Blood bank admin</small></div></div>
+        <button class="signout" data-action="logout"></button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-action="menu" aria-label="Open menu"></button>
+        <div class="titles"><h1 id="pageTitle">Dashboard</h1><p id="pageSub" class="muted"></p></div>
+        <div id="pageActions" class="top-actions"></div>
+      </header>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
